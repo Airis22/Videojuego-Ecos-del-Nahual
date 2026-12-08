@@ -1,9 +1,10 @@
-"""Animaciones por estado: spritesheet si existe, placeholders geométricos si no.
+"""Animaciones por estado: spritesheet si existe, dibujos animados si no.
 
 Para usar tus propios sprites crea  assets/sprites/<tipo>.png  con 5 filas y 4 columnas:
 filas = idle, walk, jump, attack, hurt (en ese orden); columnas = 4 cuadros de animación.
 Tipos: kael, espectro, murcielago, guerrero, serpiente, chaman.
-Cada cuadro se escala automáticamente al tamaño del hitbox de la entidad.
+Sin spritesheets se generan cuatro cuadros por estado y tipo. Cada cuadro se escala
+automáticamente al tamaño del hitbox de la entidad.
 """
 import os
 
@@ -49,7 +50,7 @@ def _pose(state, i):
     elif state == "walk":
         p.update(bob=(0, -1, 0, -1)[i], leg=(-4, 0, 4, 0)[i], arm=(0, 1, 0, 1)[i])
     elif state == "jump":
-        p.update(bob=-2, leg=3, arm=2)
+        p.update(bob=(-2, -3, -2, -1)[i], leg=(3, 1, -1, 1)[i], arm=(2, 1, 0, 1)[i])
     elif state == "attack":
         p.update(arm=3, bob=(0, 0, -1, 0)[i])
     elif state == "hurt":
