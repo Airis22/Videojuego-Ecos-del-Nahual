@@ -11,7 +11,10 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import pygame  # noqa: E402
 
+from enemies import ENEMY_CLASSES  # noqa: E402
 import main  # noqa: E402
+from settings import STATES  # noqa: E402
+from sprites_factory import load_animations  # noqa: E402
 
 
 class FakeKeys:
@@ -26,6 +29,14 @@ def run():
     g = main.Game()
     g.start_new_game()
     assert g.state == "intro"
+    sprite_sizes = {"kael": g.player.rect.size}
+    sprite_sizes.update((kind, cls.size) for kind, cls in ENEMY_CLASSES.items())
+    for kind, size in sprite_sizes.items():
+        for state in STATES:
+            frames = load_animations(kind, size)[state]
+            assert len({pygame.image.tobytes(frame, "RGBA") for frame in frames}) > 1, \
+                f"{kind}/{state} no tiene cuadros animados"
+
     for idx in range(5):
         if idx:
             g.load_level(idx)
