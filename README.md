@@ -6,8 +6,10 @@ regiones sagradas para recuperar las Piedras Elementales antes del eclipse.
 ## Ejecutar
 ```bash
 pip install -r requirements.txt
+python tools/generate_levels.py
 python main.py
-python tests/smoke_test.py        
+python tests/smoke_test.py 
+```
 
 ## Controles (remapeables en Configuración > Controles)
 | Acción | Tecla |
@@ -37,5 +39,3 @@ ecos_del_nahual/
 ├── tests/smoke_test.py
 └── assets/{maps,tilesets,sprites,music,sfx}
 ```
-
-
